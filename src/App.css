@@ -1,4 +1,7 @@
 /* Modern, clean design with a professional color palette */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 :root {
   --primary-color: #3498db;
   --secondary-color: #2ecc71;
@@ -20,7 +23,7 @@ body {
   max-width: 1400px;
   margin: 0 auto;
   padding: 20px;
-  background-color: white;
+  background-color: rgb(255, 255, 255);
   box-shadow: 0 0 20px rgba(0,0,0,0.05);
 }
 
@@ -88,4 +91,15 @@ h1, h2 {
 .coverflow-image:focus {
   outline: 3px solid var(--primary-color);
   outline-offset: 4px;
+}
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+#root {
+  height: 100%;
+  overflow: hidden;
 }

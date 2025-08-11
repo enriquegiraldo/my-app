@@ -1,4 +1,7 @@
 /* HomePage Specific Styling */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 .home-page {
     max-width: 1400px;
     margin: 0 auto;
@@ -72,3 +75,35 @@
     outline: 3px solid rgba(52, 152, 219, 0.5);
     outline-offset: 5px;
   }
+  /* HomePage.css */
+.selected-component-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+  background-color: #f5f5f5;
+}
+
+.login-wrapper {
+  width: 100%;
+  max-width: 1200px;
+  margin: 20px auto;
+  display: flex;
+  justify-content: center;
+}
+
+.back-to-coverflow-btn {
+  margin-top: 20px;
+  padding: 10px 20px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.back-to-coverflow-btn:hover {
+  background-color: #0056b3;
+}

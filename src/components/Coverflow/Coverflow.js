@@ -1,22 +1,38 @@
 import React, { useState, useEffect, useRef } from 'react';
 import PropTypes from 'prop-types';
-import './Coverflow.css';
+import './Coverflow.css'; 
 
-function Coverflow({ images, links, type = 'top' }) {
+function Coverflow({ 
+  images, 
+  componentTypes, 
+  onComponentChange, 
+  type = 'top' 
+}) {
   const [activeIndex, setActiveIndex] = useState(0);
   const containerRef = useRef(null);
 
   // Manual navigation methods
   const handlePrev = () => {
-    setActiveIndex((prevIndex) =>
+    setActiveIndex((prevIndex) => 
       prevIndex > 0 ? prevIndex - 1 : images.length - 1
     );
   };
 
   const handleNext = () => {
-    setActiveIndex((prevIndex) =>
+    setActiveIndex((prevIndex) =>     
       prevIndex < images.length - 1 ? prevIndex + 1 : 0
     );
+  };
+
+  // Handle image click to change component
+  const handleImageClick = (index) => {
+    setActiveIndex(index);
+    // Añadir verificación de seguridad
+    if (componentTypes && componentTypes[index]) {
+      onComponentChange(componentTypes[index]);
+    } else {
+      console.error('Component type not found for index:', index);
+    }
   };
 
   // Handle wheel scroll to navigate images
@@ -28,6 +44,7 @@ function Coverflow({ images, links, type = 'top' }) {
     }
   };
 
+  // Attach and detach wheel event listener
   useEffect(() => {
     const container = containerRef.current;
     if (container) {
@@ -41,17 +58,25 @@ function Coverflow({ images, links, type = 'top' }) {
   }, []);
 
   return (
-    <div
+    <div 
       ref={containerRef}
       className={`coverflow coverflow-${type}`}
+      style={{
+        backgroundImage: `url('/imagenes/background-coverflow.jpg')`,
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+        backgroundRepeat: 'no-repeat',
+        position: 'relative'
+      }}
     >
       <div className="coverflow-navigation">
-        <button
+        <button 
           className="coverflow-nav-button coverflow-prev"
           onClick={handlePrev}
         >
           ←
         </button>
+        
         <div className="coverflow-images-container">
           {images.map((image, index) => {
             const isActive = index === activeIndex;
@@ -59,24 +84,27 @@ function Coverflow({ images, links, type = 'top' }) {
             const isNext = index === (activeIndex < images.length - 1 ? activeIndex + 1 : 0);
 
             return (
-              <a
+              <div 
                 key={index}
-                href={links[index] || '#'}
                 className={`coverflow-image-wrapper 
-                  ${isActive ? 'active' : ''} 
-                  ${isPrevious ? 'previous' : ''} 
+                  ${isActive ? 'active' : ''}
+                  ${isPrevious ? 'previous' : ''}
                   ${isNext ? 'next' : ''}`}
+                onClick={() => handleImageClick(index)}
               >
-                <img
-                  src={image}
-                  alt={`Coverflow image ${index + 1}`}
-                  className="coverflow-image"
-                />
-              </a>
+                <div className="coverflow-image-link">
+                  <img 
+                    src={image} 
+                    alt={`Coverflow image ${index + 1}`} 
+                    className="coverflow-image"
+                  />
+                </div>
+              </div>
             );
           })}
         </div>
-        <button
+        
+        <button 
           className="coverflow-nav-button coverflow-next"
           onClick={handleNext}
         >
@@ -87,10 +115,12 @@ function Coverflow({ images, links, type = 'top' }) {
   );
 }
 
+// PropTypes for type checking
 Coverflow.propTypes = {
   images: PropTypes.arrayOf(PropTypes.string).isRequired,
-  links: PropTypes.arrayOf(PropTypes.string).isRequired,
-  type: PropTypes.oneOf(['top', 'bottom']),
+  componentTypes: PropTypes.arrayOf(PropTypes.string).isRequired,
+  onComponentChange: PropTypes.func.isRequired,
+  type: PropTypes.oneOf(['top', 'bottom'])
 };
 
 export default Coverflow;
