@@ -12,17 +12,18 @@ function Coverflow({
   const containerRef = useRef(null);
 
   // Manual navigation methods
-  const handlePrev = () => {
+  const handlePrev = React.useCallback(() => {
     setActiveIndex((prevIndex) => 
       prevIndex > 0 ? prevIndex - 1 : images.length - 1
     );
-  };
+  }, [images.length]);
 
-  const handleNext = () => {
+  const handleNext = React.useCallback(() => {
+
     setActiveIndex((prevIndex) =>     
       prevIndex < images.length - 1 ? prevIndex + 1 : 0
     );
-  };
+  }, [images.length]);
 
   // Handle image click to change component
   const handleImageClick = (index) => {
@@ -36,14 +37,14 @@ function Coverflow({
   };
 
   // Handle wheel scroll to navigate images
-  const handleWheel = (event) => {
+  const handleWheel = React.useCallback((event) => {
     if (event.deltaY > 0) {
 
       handleNext();
     } else {
       handlePrev();
     }
-  };
+  }, [handleNext, handlePrev]);
 
   // Attach and detach wheel event listener
   useEffect(() => {

@@ -1,3 +1,28 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* Base styles */
+:root {
+  --primary: #000000;
+  --secondary: #ffffff;
+}
+
+/* Reset default styles */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Basic element styles */
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+}
+/* Components layer */
+.component {
+  /* Add component styles here */
+}
+/* Utility classes */
+.utility {
+  /* Add utility styles here */
+}

@@ -1,10 +1,18 @@
-/* Coverflow Component Styles */
+/* Coverflow Component Styles - Versión Centrada */
 .coverflow {
   position: relative;
   width: 100%;
   max-width: 1200px;
-  margin: 0 auto;
+  margin: 2rem auto;
   overflow: hidden;
+  padding: 60px 0; /* Más espacio vertical */
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+  background-color: #2c3e50;
+  min-height: 500px; /* Altura mínima aumentada */
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* Centrado vertical */
 }
 
 .coverflow-navigation {
@@ -12,94 +20,198 @@
   align-items: center;
   justify-content: space-between;
   width: 100%;
+  gap: 15px;
+  padding: 0 20px;
+  position: relative;
+  z-index: 2;
+  margin-bottom: 40px; /* Más espacio debajo del carrusel */
 }
 
 .coverflow-nav-button {
-  background-color: rgba(0, 0, 0, 0.5);
+  background-color: rgba(0, 0, 0, 0.7);
   color: white;
   border: none;
-  padding: 10px 15px;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
   font-size: 24px;
   cursor: pointer;
-  transition: background-color 0.3s ease;
-  z-index: 10;
-}
-
-.coverflow-nav-button:hover {
-  background-color: rgba(0, 0, 0, 0.7);
-}
-
-.coverflow-images-container {
+  transition: all 0.3s ease;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: calc(100% - 100px);
+  flex-shrink: 0;
+  z-index: 100;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.coverflow-nav-button:hover {
+  background-color: rgba(0, 0, 0, 0.9);
+  transform: scale(1.1);
+}
+
+.coverflow-scene {
+  width: 100%;
+  height: 400px; /* Altura aumentada */
   position: relative;
-  height: 300px;
+  margin: 0 auto;
+  
+}
+
+.coverflow-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .coverflow-image-wrapper {
   position: absolute;
-  transition: all 0.5s ease;
-  opacity: 0.5;
+  top: 50%; /* Centrado vertical */
+  left: 50%; /* Centrado horizontal */
+  width: 250px;
+  height: 300px;
+  transform-style: preserve-3d;
   cursor: pointer;
-}
-
-.coverflow-image-wrapper.previous {
-  transform: translateX(-50%) scale(0.7);
-  left: 20%;
-  z-index: 1;
-}
-
-.coverflow-image-wrapper.next {
-  transform: translateX(50%) scale(0.7);
-  right: 20%;
-  z-index: 1;
+  backface-visibility: hidden;
+  will-change: transform;
+  transform-origin: center center; /* Transformación desde el centro */
 }
 
 .coverflow-image-wrapper.active {
-  transform: translateX(0) scale(1);
-  z-index: 2;
-  opacity: 1;
+  z-index: 100;
+}
+
+.coverflow-image-link {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  perspective: 800px;
 }
 
 .coverflow-image {
-  max-width: 300px;
-  max-height: 300px;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
-  border-radius: 10px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  transition: transform 0.3s ease;
+  border-radius: 12px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+  transition: all 0.5s ease;
+  transform: translateZ(0);
+  backface-visibility: hidden;
 }
 
 .coverflow-image-wrapper:hover .coverflow-image {
-  transform: scale(1.05);
+  transform: translateZ(20px) scale(1.05);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.coverflow-indicators {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 40px; /* Más espacio arriba de los indicadores */
+  z-index: 10;
+  position: relative;
+}
+
+.coverflow-indicator {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.5);
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.coverflow-indicator.active {
+  background-color: white;
+  transform: scale(1.2);
+}
+
+.coverflow-indicator:hover {
+  background-color: rgba(255, 255, 255, 0.8);
 }
 
 /* Responsive adjustments */
-@media (max-width: 768px) {
-  .coverflow-images-container {
-    height: 200px;
+@media (max-width: 992px) {
+  .coverflow {
+    padding: 50px 0;
+    min-height: 450px;
   }
   
-  .coverflow-image {
-    max-width: 200px;
-    max-height: 200px;
+  .coverflow-scene {
+    height: 350px;
+  }
+  
+  .coverflow-image-wrapper {
+    width: 220px;
+    height: 280px;
+  }
+}
+
+@media (max-width: 768px) {
+  .coverflow {
+    padding: 40px 0;
+    min-height: 400px;
+  }
+  
+  .coverflow-navigation {
+    gap: 10px;
+    margin-bottom: 30px;
   }
   
   .coverflow-nav-button {
+    width: 40px;
+    height: 40px;
     font-size: 18px;
-    padding: 8px 12px;
+  }
+  
+  .coverflow-scene {
+    height: 300px;
+  }
+  
+  .coverflow-image-wrapper {
+    width: 180px;
+    height: 230px;
+  }
+  
+  .coverflow-indicators {
+    margin-top: 30px;
   }
 }
 
 @media (max-width: 480px) {
-  .coverflow-images-container {
-    height: 150px;
+  .coverflow {
+    padding: 30px 0;
+    min-height: 350px;
   }
   
-  .coverflow-image {
-    max-width: 150px;
-    max-height: 150px;
+  .coverflow-navigation {
+    gap: 5px;
+    margin-bottom: 20px;
+  }
+  
+  .coverflow-nav-button {
+    width: 35px;
+    height: 35px;
+    font-size: 16px;
+  }
+  
+  .coverflow-scene {
+    height: 250px;
+  }
+  
+  .coverflow-image-wrapper {
+    width: 140px;
+    height: 180px;
+  }
+  
+  .coverflow-indicators {
+    margin-top: 20px;
   }
 }

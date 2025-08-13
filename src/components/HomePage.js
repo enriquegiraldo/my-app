@@ -14,6 +14,8 @@ import Login from './Login/Login';
 import Papeleria from './Papeleria/Papeleria';
 import Peluches from './Peluches/Peluches';
 import Tecnologias from './Tecnologias/Tecnologias';
+import LoginForm from './LoginComponet';
+
 
 
 function HomePage({ 
@@ -28,24 +30,35 @@ function HomePage({
 }) {
   const [currentComponent, setCurrentComponent] = useState(null);
   const [isCoverflowVisible, setIsCoverflowVisible] = useState(true);
+  const handleNavigation = (componentType) => {
+    setCurrentComponent(componentMap[componentType]);
+  };
 
   // Component mapping
-  const componentMap = {
+// Ajusta la ruta según tu estructura
+
+const componentMap = {
     'posillos': <PosillosComponent />,
     'camisetas': <CamisetasComponent />,
     'tazas': <TazasComponent />,
     'Anchetas': <Anchetas/>,
     'Desayunos': <DesayunoComponent/>,
     'Gorras': <GorraComponent/>,
-    'Login':  (
-      <div className="login-wrapper">
-        <Login/>
-      </div>
+    'Login': (
+        <div className="login-wrapper">
+            <Login onNavigate={handleNavigation}/>
+        </div>
+    ),
+    'LoginForm': (  // Nuevo componente añadido
+        <div className="login-form-wrapper">
+            <LoginForm onNavigate={handleNavigation}/>
+
+        </div>
     ),
     'Papeleria': <Papeleria/>,
     'Peluches': <Peluches/>,
     'Tecnologias': <Tecnologias/>
-  };
+};
 
   // Handle component change
   const handleComponentChange = (componentType) => {
